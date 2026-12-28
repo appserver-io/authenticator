@@ -70,7 +70,7 @@ class SingleSignOnFormPageUtil implements FormPageUtilInterface
     public function getLoginPage(
         HttpServletRequestInterface $servletRequest,
         LoginConfigurationInterface $configData,
-        AuthenticationManagerInterface $authenticationManager = null
+        ?AuthenticationManagerInterface $authenticationManager = null
     ) {
 
         // we need an authentication manager instance here

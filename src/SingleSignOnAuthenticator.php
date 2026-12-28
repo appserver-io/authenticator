@@ -20,9 +20,10 @@
 
 namespace AppserverIo\Authenticator;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Psr\HttpMessage\Protocol;
+use AppserverIo\Psr\Servlet\Utils\RequestHandlerKeys;
 use AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface;
 use AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface;
 use AppserverIo\Psr\Auth\LoginConfigurationInterface;
@@ -89,7 +90,7 @@ class SingleSignOnAuthenticator extends FormAuthenticator
     /**
      * Returns the parsed authorization code.
      *
-     * @return \AppserverIo\Lang\String The authorization
+     * @return \AppserverIo\Lang\Strng The authorization
      */
     public function getAuthorizationCode()
     {
@@ -111,7 +112,7 @@ class SingleSignOnAuthenticator extends FormAuthenticator
     /**
      * Return's the array with the login credentials.
      *
-     * @return \AppserverIo\Lang\String[] The array with the login credentials
+     * @return \AppserverIo\Lang\Strng[] The array with the login credentials
      */
     protected function getCredentials()
     {
@@ -134,7 +135,7 @@ class SingleSignOnAuthenticator extends FormAuthenticator
         // try to load authorization code from the request instead
         if ($servletRequest->hasParameter(FormKeys::CODE)) {
             // load authorization code from the request
-            $this->authorizationCode = new String($servletRequest->getParameter(FormKeys::CODE, FILTER_UNSAFE_RAW));
+            $this->authorizationCode = new Strng($servletRequest->getParameter(FormKeys::CODE, FILTER_UNSAFE_RAW));
         }
 
         // also try to load username and password

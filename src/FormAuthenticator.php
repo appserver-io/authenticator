@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Authenticator;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Collections\ArrayList;
 use AppserverIo\Psr\Auth\RealmInterface;
@@ -161,7 +161,7 @@ class FormAuthenticator extends AbstractAuthenticator
         $realm = $this->getAuthenticationManager()->getRealm($this->getRealmName());
 
         // authenticate the request and initialize the user principal
-        $userPrincipal = call_user_func_array(array($realm, 'authenticate'), $this->getCredentials());
+        $userPrincipal = call_user_func_array(array($realm, 'authenticate'), array_values($this->getCredentials()));
 
         // query whether or not the realm returned an authenticated user principal
         if ($userPrincipal == null) {
@@ -181,7 +181,7 @@ class FormAuthenticator extends AbstractAuthenticator
     /**
      * Return's the array with the login credentials.
      *
-     * @return \AppserverIo\Lang\String[] The array with the login credentials
+     * @return \AppserverIo\Lang\Strng[] The array with the login credentials
      */
     protected function getCredentials()
     {
@@ -331,15 +331,15 @@ class FormAuthenticator extends AbstractAuthenticator
     /**
      * Tries the login the passed username/password combination for the login configuration.
      *
-     * @param \AppserverIo\Lang\String                                  $username       The username used to login
-     * @param \AppserverIo\Lang\String                                  $password       The password used to authenticate the user
+     * @param \AppserverIo\Lang\Strng                                  $username       The username used to login
+     * @param \AppserverIo\Lang\Strng                                  $password       The password used to authenticate the user
      * @param \AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface $servletRequest The servlet request instance
      *
      * @return \AppserverIo\Psr\Security\PrincipalInterface The authenticated user principal
      */
     public function login(
-        String $username,
-        String $password,
+        Strng $username,
+        Strng $password,
         HttpServletRequestInterface $servletRequest
     ) {
 
@@ -512,8 +512,8 @@ class FormAuthenticator extends AbstractAuthenticator
             $servletRequest->hasParameter(FormKeys::PASSWORD)
         ) {
             // load username/password from the request
-            $this->username = new String($servletRequest->getParameter(FormKeys::USERNAME));
-            $this->password = new String($servletRequest->getParameter(FormKeys::PASSWORD, FILTER_UNSAFE_RAW));
+            $this->username = new Strng($servletRequest->getParameter(FormKeys::USERNAME));
+            $this->password = new Strng($servletRequest->getParameter(FormKeys::PASSWORD, FILTER_UNSAFE_RAW));
         }
     }
 
@@ -638,7 +638,7 @@ class FormAuthenticator extends AbstractAuthenticator
     /**
      * Returns the parsed password.
      *
-     * @return \AppserverIo\Lang\String The password
+     * @return \AppserverIo\Lang\Strng The password
      */
     public function getPassword()
     {

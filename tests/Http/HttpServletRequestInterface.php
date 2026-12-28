@@ -41,5 +41,14 @@ interface HttpServletRequestInterface extends \AppserverIo\Psr\Servlet\Http\Http
      *
      * @return void
      */
-    public function setUserPrincipal(PrincipalInterface $userPrincipal = null);
+    public function setUserPrincipal(?PrincipalInterface $userPrincipal = null);
+
+    /**
+     * Set's the authentication type for this request.
+     *
+     * @param string|null $authType The authentication type
+     *
+     * @return void
+     */
+    public function setAuthType($authType = null);
 }

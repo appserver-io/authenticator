@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Authenticator;
 
-use Rhumsaa\Uuid\Uuid;
+use Ramsey\Uuid\Uuid;
 use AppserverIo\Lang\Boolean;
 use AppserverIo\Psr\Auth\AuthenticatorInterface;
 use AppserverIo\Psr\Auth\LoginConfigurationInterface;

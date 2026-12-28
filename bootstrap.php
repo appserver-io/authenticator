@@ -19,3 +19,7 @@
  */
 
 $loader = require 'vendor/autoload.php';
+
+if (!interface_exists('AppserverIo\Appserver\Core\Api\Node\AuthenticatorNodeInterface')) {
+    require __DIR__ . '/tests/_files/interfaces.php';
+}
