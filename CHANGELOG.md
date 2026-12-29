@@ -1,3 +1,17 @@
+# Version 4.0.0
+
+## Bugfixes
+
+* Fix imports of the SingleSignOnAuthenticator
+
+## Features
+
+* Compatibility with PHP 8 (requires at least 8.2)
+* Use Strng instead of String of appserver-io/lang, the name is reserved
+* Pass argument lists without their keys, that PHP 8 takes for named arguments
+* Switch from rhumsaa/uuid to ramsey/uuid 4
+* Switch unit tests to PHPUnit 10.5
+
 # Version 3.0.1
 
 ## Bugfixes

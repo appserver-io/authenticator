@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Authenticator;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Psr\Auth\RealmInterface;
 use AppserverIo\Psr\HttpMessage\Protocol;
 use AppserverIo\Psr\Security\PrincipalInterface;
@@ -51,17 +51,17 @@ class BearerAuthenticator extends AbstractAuthenticator
     /**
      * Returns the parsed password.
      *
-     * @return \AppserverIo\Lang\String The password
+     * @return \AppserverIo\Lang\Strng The password
      */
     public function getPassword()
     {
-        return new String();
+        return new Strng();
     }
 
     /**
      * Return's the array with the login credentials.
      *
-     * @return \AppserverIo\Lang\String[] The array with the login credentials
+     * @return \AppserverIo\Lang\Strng[] The array with the login credentials
      */
     protected function getCredentials()
     {
@@ -91,7 +91,7 @@ class BearerAuthenticator extends AbstractAuthenticator
         $realm = $this->getAuthenticationManager()->getRealm($this->getRealmName());
 
         // authenticate the request and initialize the user principal
-        $userPrincipal = call_user_func_array(array($realm, 'authenticate'), $this->getCredentials());
+        $userPrincipal = call_user_func_array(array($realm, 'authenticate'), array_values($this->getCredentials()));
 
         // query whether or not the realm returned an authenticated user principal
         if ($userPrincipal == null) {
@@ -122,7 +122,7 @@ class BearerAuthenticator extends AbstractAuthenticator
         if ($servletRequest->hasHeader(Protocol::HEADER_AUTHORIZATION)) {
             // extract the access token from the authorization header
             sscanf($servletRequest->getHeader(Protocol::HEADER_AUTHORIZATION), 'Bearer %s', $accessToken);
-            $this->username = new String($accessToken);
+            $this->username = new Strng($accessToken);
         }
     }
 
@@ -243,15 +243,15 @@ class BearerAuthenticator extends AbstractAuthenticator
     /**
      * Tries the login the passed username/password combination for the login configuration.
      *
-     * @param \AppserverIo\Lang\String                                  $username       The username used to login
-     * @param \AppserverIo\Lang\String                                  $password       The password used to authenticate the user
+     * @param \AppserverIo\Lang\Strng                                  $username       The username used to login
+     * @param \AppserverIo\Lang\Strng                                  $password       The password used to authenticate the user
      * @param \AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface $servletRequest The servlet request instance
      *
      * @return \AppserverIo\Psr\Security\PrincipalInterface The authenticated user principal
      */
     public function login(
-        String $username,
-        String $password,
+        Strng $username,
+        Strng $password,
         HttpServletRequestInterface $servletRequest
     ) {
 

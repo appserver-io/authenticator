@@ -36,6 +36,13 @@ class DigestAuthenticator extends BasicAuthenticator
 {
 
     /**
+     * The auth data.
+     *
+     * @var mixed
+     */
+    protected $authData;
+
+    /**
      * Defines the auth type which should match the client request type definition
      *
      * @var string

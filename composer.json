@@ -18,15 +18,15 @@
         }
     ],
     "require": {
-        "php": ">=5.4.0",
-        "rhumsaa/uuid": "~2.4",
-        "appserver-io/http": "~2.0",
-        "appserver-io/collections": "~1.0",
-        "appserver-io-psr/auth": "~2.0",
-        "appserver-io-psr/servlet": "~4.0"
+        "php": ">=8.2",
+        "ramsey/uuid": "^4.7",
+        "appserver-io/http": "^3.0",
+        "appserver-io/collections": "^3.0",
+        "appserver-io-psr/auth": "^3.0",
+        "appserver-io-psr/servlet": "^5.0"
     },
     "require-dev": {
-        "appserver-io/build": "~1.0"
+        "phpunit/phpunit": "^10.5"
     },
     "autoload": {
         "psr-4": {

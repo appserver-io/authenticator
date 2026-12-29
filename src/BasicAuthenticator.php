@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Authenticator;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Psr\HttpMessage\Protocol;
 use AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface;
 use AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface;
@@ -101,8 +101,8 @@ class BasicAuthenticator extends AbstractAuthenticator
         }
 
         // set username and password
-        $this->username = new String($username);
-        $this->password = new String($password);
+        $this->username = new Strng($username);
+        $this->password = new Strng($password);
 
         // load the realm to authenticate this request for
         /** @var AppserverIo\Appserver\ServletEngine\Security\RealmInterface $realm */

@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Authenticator;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 
 /**
  * Test for the provider wrapper implementation.
@@ -31,7 +31,7 @@ use AppserverIo\Lang\String;
  * @link      https://github.com/appserver-io/authenticator
  * @link      http://www.appserver.io
  */
-class FormAuthenticatorTest extends \PHPUnit_Framework_TestCase
+class FormAuthenticatorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -43,21 +43,21 @@ class FormAuthenticatorTest extends \PHPUnit_Framework_TestCase
     {
 
         // initialize mock servlet request/principal
-        $mockServletRequest = $this->getMock('AppserverIo\Authenticator\Http\HttpServletRequestInterface');
-        $mockPrincipal = $this->getMock('AppserverIo\Psr\Security\PrincipalInterface');
+        $mockServletRequest = $this->getMockBuilder('AppserverIo\Authenticator\Http\HttpServletRequestInterface')->getMock();
+        $mockPrincipal = $this->getMockBuilder('AppserverIo\Psr\Security\PrincipalInterface')->getMock();
 
         // initialize a mock realm
         $mockRealm = $this->getMockBuilder($realmInterface = 'AppserverIo\Psr\Auth\RealmInterface')
-                          ->setMethods(get_class_methods($realmInterface))
+                          ->onlyMethods(get_class_methods($realmInterface))
                           ->getMock();
         $mockRealm->expects($this->once())
                   ->method('authenticate')
-                  ->with($username = new String('appserver'), $password = new String('appserver.i0'))
+                  ->with($username = new Strng('appserver'), $password = new Strng('appserver.i0'))
                   ->willReturn($mockPrincipal);
 
         // initialize a mock login configuration
-        $mockConfigData = $this->getMockBuilder($loginConfigurationInterface = 'AppserverIo\Psr\Auth\LoginConfigurationInterface')
-                               ->setMethods(get_class_methods($loginConfigurationInterface))
+        $mockConfigData = $this->getMockBuilder($loginConfigurationInterface = 'AppserverIo\Appserver\Core\Api\Node\LoginConfigNodeInterface')
+                               ->onlyMethods(get_class_methods($loginConfigurationInterface))
                                ->getMock();
         $mockConfigData->expects($this->once())
                        ->method('getRealmName')
@@ -65,7 +65,7 @@ class FormAuthenticatorTest extends \PHPUnit_Framework_TestCase
 
         // initialize a mock authentication manager
         $mockAuthenticationManager = $this->getMockBuilder($authenticationManagerInterface = 'AppserverIo\Psr\Auth\AuthenticationManagerInterface')
-                                          ->setMethods(get_class_methods($authenticationManagerInterface))
+                                          ->onlyMethods(get_class_methods($authenticationManagerInterface))
                                           ->getMock();
         $mockAuthenticationManager->expects($this->once())
                                   ->method('getRealm')
@@ -74,7 +74,7 @@ class FormAuthenticatorTest extends \PHPUnit_Framework_TestCase
 
         // initialize a mock authenticator node configuration
         $mockAuthenticatorNode = $this->getMockBuilder($authenticatorNodeInterface = 'AppserverIo\Appserver\Core\Api\Node\AuthenticatorNodeInterface')
-                                      ->setMethods(get_class_methods($authenticatorNodeInterface))
+                                      ->onlyMethods(get_class_methods($authenticatorNodeInterface))
                                       ->getMock();
 
         // initialize the authenticator
