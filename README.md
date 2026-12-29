@@ -3,9 +3,7 @@
 [![Latest Stable Version](https://img.shields.io/packagist/v/appserver-io/authenticator.svg?style=flat-square)](https://packagist.org/packages/appserver-io/authenticator) 
  [![Total Downloads](https://img.shields.io/packagist/dt/appserver-io/authenticator.svg?style=flat-square)](https://packagist.org/packages/appserver-io/authenticator)
  [![License](https://img.shields.io/packagist/l/appserver-io/authenticator.svg?style=flat-square)](https://packagist.org/packages/appserver-io/authenticator)
- [![Build Status](https://img.shields.io/travis/appserver-io/authenticator/master.svg?style=flat-square)](http://travis-ci.org/appserver-io/authenticator)
- [![Scrutinizer Code Quality](https://img.shields.io/scrutinizer/g/appserver-io/authenticator/master.svg?style=flat-square)](https://scrutinizer-ci.com/g/appserver-io/authenticator/?branch=master)
- [![Code Coverage](https://img.shields.io/scrutinizer/coverage/g/appserver-io/authenticator/master.svg?style=flat-square)](https://scrutinizer-ci.com/g/appserver-io/authenticator/?branch=master)
+ [![Tests](https://github.com/appserver-io/authenticator/actions/workflows/tests.yml/badge.svg)](https://github.com/appserver-io/authenticator/actions/workflows/tests.yml)
 
 ## Introduction
 
